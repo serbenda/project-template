@@ -16,6 +16,18 @@
 - **Pending:**
 -->
 
+## 2026-12-01 — Dependabot: Semgrep image and Claude Code in the dev container
+- **Phase / issue:** — (Dependabot PRs #27 and #28, and #29 if merged before this reaches `main`)
+- **What:** `.scanners/semgrep/Dockerfile` pinned to the newer Semgrep image digest;
+  `.devcontainer/claude-code/package.json` and `package-lock.json` move Claude Code forward (2.1.328, then 2.1.330),
+  with every platform package's integrity hash from the npm registry.
+- **Why:** keep the scanner and the dev container current; Dependabot's PRs passed every check on `development`.
+- **Rejected:** nothing.
+- **Tested:** the PRs' CI (secrets, SAST, dependencies, the dev container build, the hook tests); the lockfile's
+  `resolved` URLs all point at registry.npmjs.org.
+- **Pending:** nothing.
+- **Files:** .scanners/semgrep/Dockerfile, .devcontainer/claude-code/package.json, .devcontainer/claude-code/package-lock.json
+
 ## 2026-11-26 — Dev container: Claude Code pinned by a lockfile
 - **Phase / issue:** —
 - **What:** `.devcontainer/claude-code/package.json` and `package-lock.json` (Claude Code 2.1.319 and its platform
