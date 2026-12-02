@@ -12,6 +12,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versio
 ### Changed
 - The Semgrep image: 1.185.0 (Dependabot).
 
+### Fixed
+- **Records: the diagram check only runs on the template's Spanish guide.** It compared `docs/WORKFLOWS.md` with any
+  `README.es.md`, so a project that used that file for a Spanish README of its own failed Records on every PR. Now it
+  compares them only while `README.es.md` starts with the guide's title (`# Guía de la plantilla`).
+
 ## [1.0.1] - 2026-11-19
 ### Security
 - **guard.sh: git and gh only on the project's repository.** git and gh run outside the sandbox, and git runs the
