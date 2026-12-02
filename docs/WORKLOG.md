@@ -16,6 +16,25 @@
 - **Pending:**
 -->
 
+## 2026-12-02 — Records: diagrams compared only with the template's Spanish guide
+- **Phase / issue:** — (found syncing jornada/punchclock)
+- **What:** `scripts/check-records.sh` compares the diagrams of `docs/WORKFLOWS.md` and `README.es.md` only while
+  `README.es.md` starts with `# Guía de la plantilla` (a trailing CR is ignored). Three new tests: a project's own
+  Spanish README is left alone, the guide with CRLF line endings still fails when it loses a step, and the template's
+  own `README.es.md` must keep that title (so the check can't switch itself off silently). README counts and the
+  Spanish guide updated.
+- **Why:** punchclock replaced `README.es.md` with a Spanish copy of its app README; Records then failed on every
+  push and, now that it is a required check, would block every PR into `main`.
+- **Rejected:** a marker comment in `README.es.md` (one more thing to keep and explain; the title is already there);
+  dropping the diagram check in projects altogether (projects that keep the guide still benefit); fixing it only in
+  punchclock (`check-records.sh` is template-owned, the next sync would undo it).
+- **Files:** scripts/check-records.sh, scripts/test-check-records.sh, README.md, README.es.md, CHANGELOG.md,
+  docs/WORKLOG.md
+- **Commits:** the owner's.
+- **Tested:** `bash scripts/test-check-records.sh` (49 pass) with bash 5 and `/bin/bash` 3.2; `scripts/check-records.sh`
+  on the template (13 diagrams match); punchclock's `README.es.md` starts with `<div align="center">`, so it is skipped.
+- **Pending:** after it reaches `main`, sync punchclock (`scripts/sync-from-template.sh ../punchclock --apply`).
+
 ## 2026-12-01 — Dependabot: Semgrep image and Claude Code in the dev container
 - **Phase / issue:** — (Dependabot PRs #27 and #28, and #29 if merged before this reaches `main`)
 - **What:** `.scanners/semgrep/Dockerfile` pinned to the newer Semgrep image digest;
